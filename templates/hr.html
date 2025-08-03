@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ATS Resume Uploader</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to right, #dbeafe, #e0f2fe);
+            min-height: 100vh;
+            padding-top: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            padding: 20px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(6px);
+        }
+
+        .upload-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .upload-row input[type="file"] {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .btn-primary,
+        .btn-success {
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover,
+        .btn-success:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .thead-dark th {
+            background-color: #1e3a8a;
+            color: white;
+        }
+
+        .alert {
+            border-radius: 8px;
+        }
+
+        h2, h4 {
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+
+        @media (max-width: 576px) {
+            .upload-row {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .upload-row input[type="file"],
+            .upload-row .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mb-4">🤖 ATS Resume Uploader</h2>
+
+        <!-- Show messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Upload Form -->
+        <div class="glass-card mb-4">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+            <label for="job_description" class="form-label fw-semibold">Paste Job Description:</label>
+            <textarea name="job_description" id="job_description" rows="5" class="form-control" required>{{ form.job_description.value }}</textarea>
+        </div>
+                <div class="mb-3">
+                    <label for="id_zip_file" class="form-label fw-semibold">Upload ZIP:</label>
+                    <div class="upload-row">
+                        {{ form.zip_file }}
+                        <button type="submit" name="upload" class="btn btn-primary">📤 Upload ZIP</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        {% if resumes %}
+            <!-- Resume Table -->
+            <h4 class="mb-3">📄 Processed Resumes:</h4>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="send_email" value="true">
+
+                <div class="glass-card p-3">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover bg-white">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>ATS Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for r in resumes %}
+                                    <tr>
+                                        <td>{{ r.name }}</td>
+                                        <td>{{ r.email|default:"N/A" }}</td>
+                                        <td>{{ r.ats_score }}%</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn btn-success">✅ Send Emails to Shortlisted (ATS ≥ 70%)</button>
+                    </div>
+                </div>
+            </form>
+        {% elif form.is_bound %}
+            <p class="text-center text-muted">⚠ No valid resumes found in ZIP.</p>
+        {% endif %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Search</title>
+</head>
+<body>
+    <h2>Search Jobs</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Search</button>
+    </form>
+
+    {% if jobs %}
+        <h3>Results:</h3>
+        <ul>
+            {% for job in jobs %}
+                <li>
+                    <strong>{{ job.title }}</strong> at {{ job.company }} – {{ job.location }}<br>
+                    {{ job.description }}<br>
+                    Posted: {{ job.posted_at }}<br><br>
+                </li>
+            {% endfor %}
+        </ul>
+    {% elif form.is_bound %}
+        <p>No jobs found.</p>
+    {% endif %}
+</body>
+</html>

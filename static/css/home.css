@@ -1,0 +1,89 @@
+/* Basic body and container styling */
+body {
+    background-color: #f8f9fa; /* Light background */
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Full viewport height */
+    margin: 0;
+}
+
+.dashboard-container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 700px; /* Limit width */
+    width: 100%;
+    text-align: center;
+    position: relative; /* For absolute positioning of logout if needed differently */
+}
+
+.dashboard-title {
+    color: #343a40;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.button-group {
+    gap: 20px; /* Space between buttons for flexbox */
+}
+
+/* Custom button styles to override Bootstrap defaults for consistency if desired */
+.nav-btn {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white; /* Ensure text is white for Bootstrap primary/success */
+    transition: all 0.3s ease-in-out; /* Smooth transition for animations */
+    display: inline-flex; /* Align icon and text */
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn i {
+    margin-right: 10px;
+}
+
+/* Animations for buttons */
+.animated-button {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.animated-button:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+}
+
+/* Optional: Pulse effect on active/focus, or a more subtle hover */
+/* .animated-button:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+} */
+
+/* Specific button color adjustments (optional, Bootstrap handles this well) */
+.btn-job-match {
+    /* Bootstrap's btn-primary will handle this.
+       If you want custom colors, define them here: */
+    /* background-color: #007bff;
+    border-color: #007bff; */
+}
+
+.btn-hr {
+    /* Bootstrap's btn-success will handle this.
+       If you want custom colors, define them here: */
+    /* background-color: #28a745;
+    border-color: #28a745; */
+}
+
+.btn-logout {
+    /* Bootstrap's btn-danger will handle this.
+       If you want custom colors, define them here: */
+    /* background-color: #dc3545;
+    border-color: #dc3545; */
+    font-size: 1rem; /* Slightly smaller for logout button */
+    padding: 8px 15px;
+}

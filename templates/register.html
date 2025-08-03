@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Account</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+    body {
+        background: url("{% static 'images/signup1.avif' %}") no-repeat center center fixed;
+        background-size:cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+
+        .register-container {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 5px #4facfeaa;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(to right,rgb(247, 203, 255), #a1d8ff);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(to right,rgb(247, 203, 255), #a1d8ff);
+        }
+
+        .create-account-button {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #4facfe;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .create-account-button:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 500px) {
+            .register-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-container">
+        <h2>Create Your Account</h2>
+        
+        <form method="post" autocomplete="off">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="un">Username</label>
+                <input type="text" name="un" id="un" required autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label for="ps">Password</label>
+                <input 
+                    type="password" 
+                    name="ps" 
+                    id="ps" 
+                    required 
+                    autocomplete="new-password">
+            </div>
+            
+            <div class="form-group">
+                <label for="ps1">Confirm Password</label>
+                <input 
+                    type="password" 
+                    name="ps1" 
+                    id="ps1" 
+                    required 
+                    autocomplete="new-password">
+            </div>
+            
+            <button type="submit">Create Account</button>
+        </form>
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <a href="{% url 'login' %}" class="create-account-button">Go Back To Login Page</a>
+    </div>
+</body>
+</html>

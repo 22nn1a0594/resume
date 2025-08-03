@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume ATS Job Match</title>
+  <style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        margin: 20px;
+        background: url("{% static 'images/signup1.avif' %}");
+        background-size:cover;
+
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    /* Form buttons aligned to top-right */
+    form {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+    .apply-button {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #35a6ec;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.apply-button:hover {
+    background-color: #35a6ec;
+}
+
+
+    /* Stylish Button Base */
+    button[type="submit"],
+    a[href="{% url 'login' %}"] {
+        padding: 8px 18px;
+        font-size: 14px;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(to right, #4facfe, #00f2fe);
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+    }
+
+    button[type="submit"]:hover,
+    a[href="{% url 'login' %}"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 123, 255, 0.3);
+        background: linear-gradient(to right, #43e97b, #38f9d7);
+    }
+
+    /* Results section */
+    .results-section {
+        background-color: #ffffff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .job-card {
+        background-color: #fdfdfe;
+        border-left: 6px solid #4facfe;
+        padding: 20px;
+        margin-bottom: 25px;
+        border-radius: 10px;
+    }
+
+    .ats-score-bar-container {
+        height: 10px;
+        background-color: #e0e0e0;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+
+    .ats-score-bar {
+        height: 100%;
+        background-color: #4caf50;
+        transition: width 0.6s ease-in-out;
+    }
+
+    .ats-score-bar[data-score-category="high"] {
+        background-color: #28a745;
+    }
+
+    .ats-score-bar[data-score-category="medium"] {
+        background-color: #ffc107;
+    }
+
+    .ats-score-bar[data-score-category="low"] {
+        background-color: #dc3545;
+    }
+
+    .ats-score-text {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .no-match {
+        text-align: center;
+        color: #888;
+        font-style: italic;
+        margin-top: 30px;
+    }
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <h1>Resume ATS Job Match</h1>
+       <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Check Jobs</button>
+            <a href="{% url 'login' %}" style="jus">Logout</a> 
+            
+            
+        </form>
+
+        {% if results %}
+            <div class="results-section">
+                <h3>Matching Jobs with ATS Scores</h3>
+                
+                {% for job in results %}
+                    <div class="job-card">
+                        <h2>{{ job.title }}</h2>
+                        <p><strong>Company:</strong> {{ job.company }}</p>
+                        <p><strong>Location:</strong> {{ job.location }}</p>
+                        
+                        <div class="ats-score-container">
+                            <p><strong>ATS Score:</strong> <span class="ats-score-text">{{ job.ats_score }}/100</span></p>
+                            <div class="ats-score-bar-container">
+                                <div class="ats-score-bar" style="width: {{ job.ats_score }}%;" 
+                                     data-ats-score="{{ job.ats_score }}"
+                                     data-score-category="{% if job.ats_score >= 70 %}high{% elif job.ats_score >= 40 %}medium{% else %}low{% endif %}">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p><strong>Job Description:</strong><br>{{ job.description }}</p>
+                        
+                        {% if job.suggestions %}
+                            <p><strong>Suggestions to Improve Your Resume:</strong></p>
+                            <ul>
+                                {% for suggestion in job.suggestions %}
+                                    <li>{{ suggestion }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p><em>No suggestions. Your resume matches well!</em></p>
+                        {% endif %}
+                       {% if job.apply_link %}
+    <p>
+        <a href="{{ job.apply_link }}" target="_blank" class="apply-button">Apply Now</a>
+    </p>
+{% else %}
+    <p><em>No apply link found.</em></p>
+{% endif %}
+
+
+
+                    </div>
+                {% endfor %}
+            </div>
+
+        {% elif form.is_bound %}
+            <p class="no-match">No matching jobs found.</p>
+        {% endif %}
+    </div>
+
+    <script>
+        // JavaScript for ATS score bar animation to run after content loads
+        document.addEventListener('DOMContentLoaded', () => {
+            const scoreBars = document.querySelectorAll('.ats-score-bar');
+            scoreBars.forEach(bar => {
+                const score = bar.getAttribute('data-ats-score');
+                bar.style.width = score + '%'; // Set the width dynamically
+            });
+        });
+    </script>
+</body>
+</html>
